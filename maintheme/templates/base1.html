@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gray-100 flex items-center justify-center p-6">
+
+    <div class="bg-white w-full max-w-3xl p-6 rounded-2xl shadow-lg space-y-6">
+        
+        <!-- Title -->
+        <h1 class="text-2xl font-bold text-center">QR Connect</h1>
+        <p class="text-center text-gray-600 text-sm">
+            Scan the QR from another device or use the session code to connect.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-6">
+
+            <!-- LEFT: QR AREA -->
+            <div class="border rounded-xl p-4">
+                <h2 class="text-lg font-semibold mb-2">Scan QR</h2>
+
+                <!-- QR Placeholder -->
+                <div class="overflow-hidden w-90 h-90 bg-gray-200 rounded-lg flex items-center justify-center">
+                    <span class=" text-gray-500"><img src="data:image/png;base64,{{session_info.0}}" alt="" srcset="" class="dark:invert"></span>
+                </div>
+
+                <p class="text-xs mt-3 text-gray-500">
+                </p>
+            </div>
+
+            <!-- RIGHT: SESSION + FILE AREA -->
+            <div class="border rounded-xl p-4 space-y-4">
+                <h2 class="text-lg font-semibold mb-2">Connect & Send File</h2>
+
+                <!-- Session Code -->
+                <div>
+                    <label class="text-sm font-medium text-gray-700">Device ID</label>
+                    <input 
+                        type="text" 
+                        value="{{session_info.1}}"
+                        class="w-full mt-1 p-2 border rounded-md bg-gray-100 tracking-widest"
+                        readonly
+                    >
+                </div>
+
+                <!-- File Upload -->
+                <div>
+                    <label class="text-sm font-medium text-gray-700">Choose File</label>
+                    <input type="file" class="mt-2 block w-full text-sm" />
+                </div>
+
+                <!-- Send Button -->
+                <button 
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg">
+                    Send File
+                </button>
+
+                <!-- PROGRESS BAR -->
+                <div class="w-full bg-gray-200 rounded-full h-3 mt-3">
+                    <div class="bg-green-600 h-3 rounded-full" style="width: 0%;" id="progressBar"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
